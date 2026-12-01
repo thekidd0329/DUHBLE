@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Residual Commitment as Ground Truth · NeuroSyn Labs</title><meta name="description" content="A theory of persistent cognitive force by Christian Frederick, NeuroSyn Labs / DUHBLE Project."><link rel="stylesheet" href="site.css"></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/neurosyn-logo.png" alt="NeuroSyn Labs"></a><nav class="navlinks"><a href="about.html">DUHBLE</a><a href="implementations.html">Applications</a><a href="progress.html">Progress</a><a href="research.html" aria-current="page">Research</a><a href="build.html">Build With Us</a><a class="nav-cta" href="support.html">Donate</a></nav></div></header>
+<main>
+<section class="pagehero compact-hero"><div class="wrap"><div class="eyebrow"><span class="dot"></span>RESEARCH · PREPRINT · 1 DECEMBER 2026</div><h1>Residual Commitment as Ground Truth: <span class="accent">A Theory of Persistent Cognitive Force</span></h1><p class="lede">Christian Frederick · NeuroSyn Labs / DUHBLE Project</p><div class="actions"><a class="btn" href="https://github.com/thekidd0329/DUHBLE/blob/main/docs/theory/residual_commitment.md">Manuscript source ↗</a></div></div></section>
+<section class="page-section"><article class="wrap research-paper">
+
+<h2>Abstract</h2>
+<p>We introduce residual commitment as a ground primitive for persistent cognition. A residual commitment is a structured tuple that records the residual predictive force left by an event rather than the event itself. All higher-order structures (beliefs, goals, relations, episodes, self-model) are defined as regenerable projections of a residual commitment field. The central claim is an invariant: a system that retains only its residual commitment field must be able to reconstruct a coherent self without reference to any secondary index or external state. We state four supporting invariants, derive a falsifiable prediction concerning restoration error after interruption, and note that an existing consolidation experiment supplies an existence proof that residual force can survive a sleep-like process and support sequence reconstruction from a single cue. The theory is offered as the operational content of the design principle “Dormant is not gone.”</p>
+
+<h2>1. Introduction</h2>
+<p>Most computational memory systems treat inactivity and absence as equivalent. When an element ceases to produce observable output it is either overwritten, decayed to zero, or retained only as an entry in an episodic log. The design principle underlying the present work rejects that equivalence:</p>
+<blockquote>Dormant is not gone.</blockquote>
+<p>The quantity that makes the principle operational is residual commitment. Memory is not the record of what happened; it is the residual force that what happened left behind. This paper supplies the formal definition of that quantity, the invariants that give it theoretical status, and a prediction that can be tested without access to any particular implementation.</p>
+
+<h2>2. Definition</h2>
+<p>A residual commitment is the tuple</p>
+<div class="paper-equation">c = (ℓ, p, r, b, t, π, f)</div>
+<p>where</p>
+<ul><li><span class="paper-math">ℓ</span> is a locus (a stable address in cognitive space),</li><li><span class="paper-math">p</span> is a polarity (positive, negative, or neutral),</li><li><span class="paper-math">r ∈ [0,1]</span> is residual force,</li><li><span class="paper-math">b ∈ [0,1]</span> is contextual binding,</li><li><span class="paper-math">t</span> is a temporal anchor consisting of a generation counter and a coarse recency value,</li><li><span class="paper-math">π</span> is an optional provenance handle,</li><li><span class="paper-math">f</span> is a small set of structural flags.</li></ul>
+<p>A residual commitment field <span class="paper-math">R</span> is a finite collection of such tuples. Every other cognitive structure is defined to be a projection of <span class="paper-math">R</span>. Beliefs, relations, goals, episodes, and the self-model are secondary indices. They may be discarded and regenerated; <span class="paper-math">R</span> may not.</p>
+
+<h2>3. Invariants</h2>
+<p>The following four statements are required for residual commitment to function as ground truth.</p>
+<p><strong>I1 (Groundedness).</strong><br>There is no hidden external state required for reconstruction. Any coherent Belief, Goal, Relation, Episode, or activation view must be recoverable from <span class="paper-math">R</span> alone via a defined projection.</p>
+<p><strong>I2 (Force, not event).</strong><br><span class="paper-math">r</span> is not a record of an occurrence. It is the residual predictive force left by an occurrence. Decay and reinforcement act on <span class="paper-math">r</span>.</p>
+<p><strong>I3 (Selective persistence).</strong><br>An element may produce no observable activity for an arbitrary interval while retaining non-zero residual force. Restoration does not require replay of the original sequence; it requires reading the residual.</p>
+<p><strong>I4 (Reconstruction completeness).</strong><br>For any system state <span class="paper-math">S</span> generated under <span class="paper-math">R</span>, there exists a restore map <span class="paper-math">ρ</span> such that the functional distance between <span class="paper-math">ρ(R)</span> and <span class="paper-math">S</span> is bounded by a quantity that depends only on residual fidelity and the projection, not on the presence of secondary indices.</p>
+<p>The hard invariant that unifies the four is:</p>
+<blockquote>If every derived structure is lost and only the residual commitment field remains, reconstruction of a coherent self must still be possible.</blockquote>
+
+<h2>4. Relation to existing mechanisms</h2>
+<p>Residual force is distinct from ordinary hidden state (overwritten or decayed on the activity timescale), from eligibility traces (short-lived credit-assignment signals), and from standard synaptic-consolidation models (which do not guarantee exact functional restoration from a dormant measure alone). Hierarchical state machines supply a useful language for concurrent and nested activity, but they do not, by themselves, maintain a ground residual that survives the deletion of all secondary indices. The residual commitment field is offered as the additional quantity required by the principle that dormancy is not absence.</p>
+
+<h2>5. Falsifiable prediction</h2>
+<p>Under a fixed noise model and a fixed parameter budget, a system that stores only residual commitments and regenerates all other structures on demand should exhibit lower restoration error after an interruption of length <span class="paper-math">τ</span> than a matched baseline that stores either (a) an episodic log or (b) a parameter vector plus ordinary hidden state. The advantage must survive deletion of every secondary index. An experiment that finds no such advantage, or that requires the secondary indices to remain intact for successful restoration, falsifies the claim that the residual commitment field is ground truth.</p>
+
+<h2>6. Existence evidence</h2>
+<p>A consolidation experiment has already been performed in which learned edge weights were passed through a sleep-like process (NREM, REM, and natural wake) and then loaded into a fresh runtime that possessed no prior positive learned edges. After the residual sleep bridge, a single cue was sufficient to reconstruct the original directed sequence. A matched control that never received the residual failed to reconstruct uncued elements. The result is an existence proof that residual force can cross a consolidation boundary and still support reconstruction. It is not a proof of the general invariants; it is evidence that the invariants are not empty.</p>
+
+<h2>7. Discussion</h2>
+<p>The residual commitment field inverts the usual relationship between ground state and derived state. Conventional systems treat the parameter vector or the episodic log as ground and treat any persistent activation as derived. Here the residual field is ground and every other structure is derived. The inversion is useful precisely because it makes the reconstruction claim falsifiable: either the field alone is sufficient or it is not.</p>
+<p>The theory is deliberately silent on implementation. A portable semantic model written in Kotlin, a planned fixed-width binary packing, and a sleep-bridge harness are all realizations. None of them is required to state or to test the four invariants. Public description therefore remains at the level of the principle and the definition.</p>
+
+<h2>8. Conclusion</h2>
+<p>Residual commitment supplies a concrete quantity for the principle that dormant computational state need not be treated as absent. The quantity is a tuple whose residual-force component is updated by slow consolidation, is independent of current activation and of secondary indices, and is required to support full reconstruction after those indices are deleted. The resulting theory is small, the invariants are checkable, and the central prediction is falsifiable. That is sufficient for publication.</p>
+
+<h2>References</h2>
+<p>Frederick, C. (2026). DUHBLE: Dynamic Unification of Homeostatic and Brain-Like Engrams. Public repository and design principle “Dormant is not gone.” <a href="https://github.com/thekidd0329/DUHBLE">https://github.com/thekidd0329/DUHBLE</a></p>
+<p>(Additional citations to hierarchical state-machine literature, synaptic consolidation models, and continual-learning baselines to be added in the camera-ready version.)</p>
+</article></section>
+</main>
+<footer><div class="wrap footer-row"><span>© 2026 NeuroSyn Labs.</span><hr><span>DUHBLE · ONE MACHINE. ONE SEMANTIC TRUTH.</span><a href="mailto:get@duh.bet">get@duh.bet</a></div><div class="wrap patent-notice">DUHBLE · Patent Pending</div></footer>
+</body></html>
